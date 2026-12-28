@@ -19,6 +19,11 @@ test.describe('A6 Q1 - cross-browser sample tests', () => {
     console.log(`[${browserName}] logged in: ${page.url()}`);
   });
 
+    test('practice login page has the correct title', async ({ page }) => {
+    await page.goto('https://practicetestautomation.com/practice-test-login/', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveTitle(/Test Login/);
+  });
+
   test('practice login rejects a wrong password', async ({ page, browserName }) => {
     await page.goto('https://practicetestautomation.com/practice-test-login/', { waitUntil: 'domcontentloaded' });
     await page.getByLabel('Username').fill('student');
