@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+playwright-report/
+playwright-report-a4/
+downloads/
+playwright-report-ai3/
+ai-assignment3/reports/
+playwright-report-a6/
+allure-results/
+allure-report/

@@ -1,0 +1,19 @@
+{
+  "name": "playwright-assignments",
+  "version": "1.0.0",
+  "description": "Playwright Assignment 1 (Setup & Architecture) and Assignment 2 (Selectors, Locators & UI Element Handling)",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "test:ai3": "playwright test --config playwright.ai3.config.js",
+    "test:a6": "playwright test --config playwright.a6.config.js",
+    "allure:generate": "allure generate ./allure-results",
+    "allure:open": "allure open ./allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@axe-core/playwright": "^4.10.0",
+    "allure-playwright": "^3.0.0",
+    "allure": "^3.0.0"
+  }
+}
