@@ -1,4 +1,16 @@
-# Playwright Assignments 1 & 2
+# Playwright – Assignment 6
+
+Parallel execution, cross-browser testing (Chromium, Firefox, WebKit), Allure reports, GitHub Actions and Jenkins.
+
+## Project structure
+
+| File / Folder | Purpose |
+|---|---|
+| `playwright.a6.config.js` | Config: 3 browser projects, parallel workers, retries, timeouts, HTML + Allure reporters |
+| `assignment6/cross-browser.spec.js` | Sample tests run on all 3 browsers |
+| `.github/workflows/playwright.yml` | GitHub Actions workflow – runs the tests and uploads the reports |
+| `Jenkinsfile` | Jenkins Declarative Pipeline – checkout, install, test, publish HTML report |
+| `package.json` | Dependencies: `@playwright/test`, `allure-playwright`, `allure` |
 
 ## Setup
 
@@ -7,57 +19,52 @@ npm install
 npx playwright install
 ```
 
-## Assignment 1 – Introduction, Setup & Architecture
+## Run the tests
 
 ```bash
-node assignment1/q5-open-example.js
-node assignment1/q6-iphone13.js
-npx playwright test assignment1
+# all tests on Chromium, Firefox and WebKit (3 tests x 3 browsers = 9)
+npx playwright test --config playwright.a6.config.js
+
+# one browser only
+npx playwright test --config playwright.a6.config.js --project=firefox
+
+# choose the number of parallel workers
+npx playwright test --config playwright.a6.config.js --workers=3
+
+# list the tests without running them
+npx playwright test --config playwright.a6.config.js --list
 ```
 
-## Assignment 2 – Selectors, Locators & UI Element Handling
+## Reports
 
 ```bash
-npx playwright test assignment2
-npx playwright test assignment2/q3-text-box.spec.js
-npx playwright test assignment2/q4-checkbox.spec.js
-npx playwright test assignment2/q5-select-menu.spec.js
-npx playwright test assignment2/q6-filter-locators.spec.js
-npx playwright test assignment2/q7-keyboard-copy.spec.js
+# Playwright HTML report
+npx playwright show-report playwright-report-a6
+
+# Allure report
+npx allure generate ./allure-results
+npx allure open ./allure-report
 ```
 
-Add `--headed` to watch the browser. Screenshots are saved in `screenshots/`.
-
-`assignment2/helpers/blockAds.js` blocks advertisement requests on demoqa.com so the pages load faster and ads do not cover the elements.
-
-## Assignment 3 – Frames, Pop-ups, Assertions & Waiting Strategies
+## Debugging
 
 ```bash
-npx playwright test assignment3
+# Playwright Inspector
+npx playwright test --config playwright.a6.config.js --debug
+
+# record a trace for every test and open it
+npx playwright test --config playwright.a6.config.js --trace on
+npx playwright show-trace test-results/<test-folder>/trace.zip
 ```
 
-`q2-soft-assertions.spec.js` contains wrong assertions **on purpose** and is marked with `test.fail()`, so it is reported as an expected failure (counted as passed).
+On Windows, `PWDEBUG` can be used instead of `--debug`: `set PWDEBUG=1` (Command Prompt) or `$env:PWDEBUG=1` (PowerShell).
 
-## Assignment 4 – Test Runner, Configuration & Fixtures
+## CI/CD
 
-Assignment 4 uses its own config (`playwright.a4.config.js`: baseURL demoqa.com, 3 workers, 1 retry, screenshot on failure):
+- **GitHub Actions:** the workflow in `.github/workflows/playwright.yml` runs on every push and pull request to `main`. Results are in the **Actions** tab; the Playwright and Allure reports can be downloaded from the run's **Artifacts**.
+- **Jenkins:** create a Pipeline job using *Pipeline script from SCM* pointing to this repository and the `Jenkinsfile`. Requires the NodeJS (tool name `NodeJS-22`), HTML Publisher and Git plugins.
 
-```bash
-npx playwright test --config playwright.a4.config.js
-npx playwright test --config playwright.a4.config.js --grep @smoke
-npx playwright test --config playwright.a4.config.js assignment4/q7-headed-headless.spec.js --headed
-```
+## Sites under test
 
-## AI-Powered QE Assignment 3 – AI Reporting, Accessibility & Visual Testing
-
-Uses its own config `playwright.ai3.config.js` and the `@axe-core/playwright` package (`npm install` adds it).
-
-```bash
-npm install
-npx playwright test --config playwright.ai3.config.js ai-assignment3/q6-visual.spec.js --grep-invert @v2 --update-snapshots
-npx playwright test --config playwright.ai3.config.js ai-assignment3/q8-mini-project.spec.js -g VT01 --update-snapshots
-npx playwright test --config playwright.ai3.config.js
-npx playwright show-report playwright-report-ai3
-```
-
-Accessibility JSON reports are written to `ai-assignment3/reports/`. Three tests fail on purpose: the original Q2 script, the Q6 V2 visual test and the Q8 visual_user test.
+- https://example.com
+- https://practicetestautomation.com/practice-test-login/ (username `student`, password `Password123`, published on the site for practice)
